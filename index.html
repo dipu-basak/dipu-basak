@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dipu Basak (0xbasak) — Cybersecurity Portfolio</title>
+<meta name="description" content="Dipu Basak (0xbasak) — CS student, bug hunter, CTF player and information security engineer from Khulna, Bangladesh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script>
+  document.documentElement.classList.add('js');
+</script>
+<style>
+  :root {
+    --paper: #f7f1e1;
+    --ink: #101010;
+    --muted: #55524a;
+    --surface: #ffffff;
+    --dots: rgba(16, 16, 16, .16);
+    --bg-art: url("portfolio-bg-light.png");
+    --band: #101010;
+    --band-ink: #ffe14d;
+    --band-text: #f7f1e1;
+    --yellow: #ffe14d;
+    --blue: #8fd0ff;
+    --lime: #c9f56b;
+    --coral: #ff9b85;
+    --purple: #cdb9ff;
+    --shadow: 8px 8px 0 var(--ink);
+    --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --hand: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--paper);
+    background-image: var(--bg-art), radial-gradient(var(--dots) 1px, transparent 1px);
+    background-size: cover, 18px 18px;
+    background-position: center, 0 0;
+    background-repeat: no-repeat, repeat;
+    background-attachment: fixed, fixed;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+  }
+  .topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    height: 66px;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand b { background: var(--yellow); border: 3px solid var(--ink); padding: 0 5px; }
+  .nav { display: flex; gap: 12px; font-size: 13px; font-family: var(--mono); }
+  .nav a {
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    padding: 3px 9px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .nav a:hover { background: var(--yellow); color: #101010; transform: translate(-2px, -2px); }
+
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 44px;
+    height: 40px;
+    padding: 8px;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--ink);
+    transition: transform .18s ease, opacity .18s ease;
+  }
+  .nav-toggle:hover { background: var(--yellow); transform: translate(-2px, -2px); }
+  .nav-toggle:active { transform: translate(2px, 2px); box-shadow: none; }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  /* ---------- ticker ---------- */
+  .ticker {
+    background: var(--band);
+    color: var(--band-ink);
+    overflow: hidden;
+    border-bottom: 3px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .ticker-track {
+    display: inline-flex;
+    gap: 30px;
+    padding: 8px 0;
+    animation: slide 26s linear infinite;
+  }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 48px;
+    align-items: center;
+    padding: 64px 0 56px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #101010;
+    background: var(--lime);
+    border: 3px solid var(--ink);
+    padding: 5px 11px;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .dot { width: 9px; height: 9px; background: var(--ink); border-radius: 50%; }
+
+  h1 {
+    font-family: var(--hand);
+    font-size: clamp(46px, 7.4vw, 86px);
+    line-height: .95;
+    letter-spacing: 0;
+    font-weight: 700;
+    margin: 18px 0 14px;
+  }
+  .mark {
+    display: inline-block;
+    color: #101010;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    padding: 0 .1em;
+    transform: rotate(-1.6deg);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .lede { color: var(--muted); font-size: 18px; max-width: 44ch; margin: 0 0 26px; }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 18px;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .btn:hover { background: var(--yellow); color: #101010; transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+  .btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .btn.primary { background: var(--coral); color: #101010; }
+
+  .hero-art { position: relative; padding: 18px; background: var(--surface); }
+  .hero-art .sticker {
+    position: absolute;
+    top: -18px; right: -14px;
+    background: var(--purple);
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: #101010;
+    padding: 4px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    transform: rotate(5deg);
+  }
+  .art { display: block; width: 100%; height: auto; }
+  svg.art .cursor { animation: blink 1.1s steps(1, end) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ---------- sections ---------- */
+  section { padding: 56px 0; border-top: 3px solid var(--ink); }
+  .sec-head { margin-bottom: 32px; }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #101010;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+    padding: 2px 8px;
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-family: var(--hand);
+    font-size: clamp(32px, 4.4vw, 54px);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1;
+    margin: 0;
+  }
+  .rule { width: 220px; max-width: 60%; margin-top: 10px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+  /* rough.js draws the border, CSS draws the colour and the hard shadow */
+  [data-sketch] { position: relative; }
+  [data-sketch] > .sketch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1;
+  }
+  [data-sketch] > *:not(.sketch) { position: relative; z-index: 2; }
+
+  .card {
+    padding: 22px;
+    background: var(--surface);
+    color: #101010;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .card a { color: #101010; }
+  .card:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 11px 11px 0 var(--ink); }
+  .card h3 { font-size: 19px; font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; margin: 14px 0 8px; }
+  .card p { margin: 0; color: var(--ink); font-size: 15.5px; }
+  .icon { width: 56px; height: 56px; }
+  .grid-3 .card:nth-child(1) { background: var(--yellow); }
+  .grid-3 .card:nth-child(2) { background: var(--blue); }
+  .grid-3 .card:nth-child(3) { background: var(--lime); }
+  .grid-2 .card:nth-child(1) { background: var(--yellow); }
+  .grid-2 .card:nth-child(2) { background: var(--purple); }
+  .grid-2 .card:nth-child(3) { background: var(--coral); }
+  .grid-2 .card:nth-child(4) { background: var(--blue); }
+
+  .about-text p { color: var(--ink); margin: 0 0 14px; max-width: 66ch; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text p strong { background: var(--yellow); border-bottom: 3px solid var(--ink); }
+  .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; margin-bottom: 34px; }
+
+  /* frosted paper sheets keep text readable over the background art */
+  .hero-copy, .about-text, .skills, .timeline-panel, .contact-panel {
+    padding: 24px 26px;
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+  .sec-head h2 {
+    text-shadow: 0 0 14px var(--paper), 0 0 6px var(--paper), 0 0 2px var(--paper);
+  }
+  .flow-legend {
+    display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: space-between;
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em;
+    margin-top: 8px;
+    text-shadow: 0 0 10px var(--paper), 0 0 4px var(--paper), 0 0 2px var(--paper);
+  }
+
+  /* ---------- skills ---------- */
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 44px; }
+  .skill-top {
+    display: flex; justify-content: space-between; gap: 12px;
+    font-size: 15px; font-weight: 700;
+  }
+  .skill-top em { font-style: normal; font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .bar-fill {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transition: transform .8s cubic-bezier(.2, .9, .2, 1);
+  }
+  .js .skills:not(.in) .bar-fill { transform: scaleX(0); }
+  .note {
+    display: inline-block;
+    color: var(--ink);
+    font-size: 13px;
+    font-family: var(--mono);
+    margin-top: 20px;
+    padding: 4px 10px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 3px solid var(--ink);
+  }
+  .timeline li:last-child { border-bottom: 0; }
+  .timeline .spark { width: 34px; height: 34px; margin-top: 3px; }
+  .when {
+    font-family: var(--mono); font-size: 12px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    background: var(--band); color: var(--band-ink); padding: 1px 7px;
+  }
+  .timeline h3 { font-size: 18px; font-weight: 800; text-transform: uppercase; margin: 8px 0 4px; }
+  .timeline p { margin: 0; color: var(--ink); font-size: 15px; max-width: 72ch; }
+
+  /* ---------- work ---------- */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #101010;
+    background: #fff;
+    border: 2px solid var(--ink);
+    padding: 1px 8px;
+    margin: 12px 6px 0 0;
+  }
+  .card .more { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+
+  /* ---------- contact ---------- */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start; }
+  .contact-box { padding: 26px; background: var(--yellow); color: #101010; box-shadow: var(--shadow); }
+  .contact-box p { margin: 0 0 18px; max-width: 40ch; }
+  .mail {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: clamp(16px, 2.4vw, 26px);
+    font-weight: 700;
+    color: #101010;
+    background: #fff;
+    border: 3px solid var(--ink);
+    box-shadow: 5px 5px 0 var(--ink);
+    padding: 8px 14px;
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .12s ease;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+  .contact-list { list-style: none; margin: 0; padding: 0; font-family: var(--mono); font-size: 14px; }
+  .contact-list li {
+    display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap;
+    padding: 12px 4px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .contact-list a { overflow-wrap: anywhere; }
+  .contact-list li:first-child { border-top: 3px solid var(--ink); }
+  .contact-list span { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px; }
+
+  footer {
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+    padding: 16px 20px;
+    margin-bottom: 44px;
+    font-size: 13px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- motion ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    svg.art .cursor { animation: none; }
+    .ticker-track { animation: none; }
+    .card, .btn, .mail { transition: none; }
+    .bar-fill { transition: none; }
+  }
+
+  /* ---------- small screens ---------- */
+  @media (max-width: 900px) {
+    .topbar .wrap {
+      height: auto;
+      min-height: 66px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+    }
+    .nav-toggle { display: inline-flex; }
+    .nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav.open { display: flex; }
+    .nav a { width: 100%; padding: 8px 12px; font-size: 13px; white-space: nowrap; }
+    .hero, .about, .contact { grid-template-columns: 1fr; gap: 30px; }
+    .grid-3, .skills { grid-template-columns: 1fr; }
+    .hero-art .sticker { display: none; }
+    section { padding: 40px 0; }
+    .hero { padding-top: 40px; }
+    .hero-copy, .about-text, .skills, .timeline-panel, .contact-panel { padding: 20px; }
+    .flow-legend { gap: 8px 14px; }
+  }
+
+  @media (max-width: 680px) {
+    .wrap { width: min(1120px, 100% - 28px); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .nav { gap: 6px; }
+    .nav a { font-size: 13px; padding: 8px 10px; }
+    .hero-copy, .about-text, .skills, .timeline-panel, .contact-panel { padding: 16px 14px; }
+    .card { padding: 18px; }
+    .contact-box { padding: 20px 16px; }
+    .timeline li { grid-template-columns: 34px 1fr; gap: 12px; }
+    .timeline .spark { width: 28px; height: 28px; }
+    .hero-art { padding: 14px; }
+    .cta .btn { flex: 1 1 auto; justify-content: center; }
+    footer { margin-bottom: 28px; padding: 14px 12px; }
+    .note { font-size: 12px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">dipu<b>@</b>basak</a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="nav">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#timeline">timeline</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>web app pentesting · bug bounty · api security · ctf player · picoCTF · tryhackme · building ghosty @ sakron ·</span>
+    <span>web app pentesting · bug bounty · api security · ctf player · picoCTF · tryhackme · building ghosty @ sakron ·</span>
+  </div>
+</div>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <div class="wrap">
+    <section class="hero" style="border-top:0">
+      <div class="hero-copy reveal" data-sketch>
+        <svg class="sketch" aria-hidden="true"></svg>
+        <span class="pill"><span class="dot"></span> Co-Founder &amp; InfoSec Engineer @ Sakron</span>
+        <h1>I break apps<br>to make them <span class="mark">safer.</span></h1>
+        <p class="lede">
+          CS student at North Western University, Khulna. Bug hunter on HackerOne,
+          CTF player, and information security engineer building privacy-first
+          products at Sakron. I find the bugs and write down how they work.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="https://0xbasak.medium.com/" target="_blank" rel="noreferrer">Write-ups</a>
+          <a class="btn" href="https://github.com/dipu-basak" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <div class="hero-art reveal" data-sketch>
+        <svg class="sketch" aria-hidden="true"></svg>
+        <span class="sticker">0xbasak</span>
+        <!-- Rough.js drawing: terminal -->
+        <svg class="art" data-art="hero" role="img" aria-label="A hand-drawn terminal window with log lines"></svg>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <div class="wrap">
+    <section id="about">
+      <div class="sec-head reveal">
+        <p class="eyebrow">01 — about</p>
+        <h2>Curious hacker, builder by night</h2>
+        <svg class="art rule" data-art="rule" aria-hidden="true"></svg>
+      </div>
+
+      <div class="about">
+        <div class="about-text reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <p>
+            Hey, I'm <strong>Dipu Basak</strong> (aka <strong>0xbasak</strong>), an
+            undergrad in the Department of Computer Science &amp; Engineering at
+            North Western University, Khulna.
+          </p>
+          <p>
+            I explore <strong>cybersecurity, API and backend development</strong> — web app
+            pentesting, bug bounty programs, API security and CTF competitions. I'm a
+            co-founder and information security engineer at <strong>Sakron</strong>,
+            where we're building <strong>Ghosty</strong>, a privacy-focused anonymous
+            social platform.
+          </p>
+          <p>
+            I also write: security walkthroughs on Medium (picoCTF, TryHackMe, bug bounty
+            diaries) and as Assistant Writer at Folklore Expedition Bangladesh. I like
+            turning a tricky find into something another researcher can follow.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <svg class="art" data-art="flow" role="img" aria-label="Alert to triage to escalate or close"></svg>
+          <div class="flow-legend">
+            <span>alert</span><span>triage</span><span>escalate / close</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <svg class="art icon" data-art="icon-bug" aria-hidden="true"></svg>
+          <h3>Web app pentesting</h3>
+          <p>Burp Suite, OWASP Top 10 and API testing. I poke at auth, access control, injection and logic flaws, then prove impact with a clean proof of concept.</p>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <svg class="art icon" data-art="icon-lens" aria-hidden="true"></svg>
+          <h3>Bug bounty recon</h3>
+          <p>Subdomain enumeration, content discovery and information disclosure hunting. I automate the boring parts with Python, Bash and GitHub Actions.</p>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <svg class="art icon" data-art="icon-shield" aria-hidden="true"></svg>
+          <h3>CTFs &amp; write-ups</h3>
+          <p>picoCTF and TryHackMe regular. I write walkthroughs so the next player can follow the path: what I tried, what worked, and why.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= SKILLS ================= -->
+  <div class="wrap">
+    <section id="skills">
+      <div class="sec-head reveal">
+        <p class="eyebrow">02 — skills</p>
+        <h2>Tools I work with</h2>
+        <svg class="art rule" data-art="rule" aria-hidden="true"></svg>
+      </div>
+
+      <div class="skills reveal" data-sketch>
+        <svg class="sketch" aria-hidden="true"></svg>
+        <div class="skill">
+          <div class="skill-top"><span>Web app pentesting (Burp Suite)</span><em>focus</em></div>
+          <div><svg class="art" data-art="bar" data-p="84" data-c="#c9f56b"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Bug bounty recon &amp; OSINT</span><em>hackerone</em></div>
+          <div><svg class="art" data-art="bar" data-p="82" data-c="#8fd0ff"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Python</span><em>daily use</em></div>
+          <div><svg class="art" data-art="bar" data-p="80" data-c="#ff9b85"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Linux &amp; Bash</span><em>daily use</em></div>
+          <div><svg class="art" data-art="bar" data-p="78" data-c="#ffe14d"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>JavaScript &amp; Node.js</span><em>working</em></div>
+          <div><svg class="art" data-art="bar" data-p="70" data-c="#cdb9ff"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>SQL &amp; PostgreSQL</span><em>working</em></div>
+          <div><svg class="art" data-art="bar" data-p="68" data-c="#c9f56b"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>Wireshark &amp; traffic analysis</span><em>working</em></div>
+          <div><svg class="art" data-art="bar" data-p="64" data-c="#8fd0ff"></svg></div>
+        </div>
+        <div class="skill">
+          <div class="skill-top"><span>API security &amp; FastAPI</span><em>learning</em></div>
+          <div><svg class="art" data-art="bar" data-p="72" data-c="#ff9b85"></svg></div>
+        </div>
+      </div>
+      <p class="note">Bars show self-rated comfort. They are not certificates.</p>
+    </section>
+  </div>
+
+  <!-- ================= TIMELINE ================= -->
+  <div class="wrap">
+    <section id="timeline">
+      <div class="sec-head reveal">
+        <p class="eyebrow">03 — timeline</p>
+        <h2>How I got here</h2>
+        <svg class="art rule" data-art="rule" aria-hidden="true"></svg>
+      </div>
+
+      <div class="timeline-panel reveal" data-sketch>
+      <svg class="sketch" aria-hidden="true"></svg>
+      <ul class="timeline">
+        <li>
+          <svg class="art spark" data-art="spark" aria-hidden="true"></svg>
+          <div>
+            <span class="when">MAY 2026 — NOW</span>
+            <h3>Co-Founder &amp; Information Security Engineer at Sakron</h3>
+            <p>Building Ghosty, a privacy-focused anonymous social platform. Team SakronLab took 2nd runners-up in the project showcase at Calibration 2.0, KUET.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spark" data-art="spark" aria-hidden="true"></svg>
+          <div>
+            <span class="when">2026</span>
+            <h3>picoCTF 2026 — 845th of 8,747 teams worldwide</h3>
+            <p>Solved web exploitation and general skill challenges, then published detailed write-ups covering SQLi, credential stuffing, subdomain takeover and more.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spark" data-art="spark" aria-hidden="true"></svg>
+          <div>
+            <span class="when">JUN 2025 — NOW</span>
+            <h3>Independent Security Researcher @ HackerOne</h3>
+            <p>Bug bounty hunting across web apps and APIs: information disclosure, HTML injection, access control and recon. Shared findings in "Bug Bounty Diaries" on Medium.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spark" data-art="spark" aria-hidden="true"></svg>
+          <div>
+            <span class="when">AUG 2025 — NOW</span>
+            <h3>Assistant Writer @ Folklore Expedition Bangladesh</h3>
+            <p>Writing and research alongside security work — because explaining things clearly is half the job in infosec too.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="art spark" data-art="spark" aria-hidden="true"></svg>
+          <div>
+            <span class="when">2024 — NOW</span>
+            <h3>BSc in CSE, North Western University, Khulna</h3>
+            <p>Certifications along the way: CS50x (Harvard), CCEP — Certified Cybersecurity Educator Professional (Red Team Leaders, 2025), Intro to Generative AI (Google), IT in Everyday Life (Open University), How to Prevent E-Waste (UN CC:Learn).</p>
+          </div>
+        </li>
+      </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= WORK ================= -->
+  <div class="wrap">
+    <section id="work">
+      <div class="sec-head reveal">
+        <p class="eyebrow">04 — selected work</p>
+        <h2>Things I built and broke</h2>
+        <svg class="art rule" data-art="rule" aria-hidden="true"></svg>
+      </div>
+
+      <div class="grid-2">
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>Ghosty — anonymous social platform</h3>
+          <p>A privacy-focused social platform built with Team Sakron. Took 2nd runners-up in the project showcase segment at Calibration 2.0, KUET.</p>
+          <span class="tag">Product</span><span class="tag">Privacy</span><span class="tag">Sakron</span>
+          <a class="more" href="https://www.instagram.com/p/DZEPqfDgQY1" target="_blank" rel="noreferrer">See the showcase →</a>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>sentinel — bug bounty recon pipeline</h3>
+          <p>Serverless recon via GitHub Actions: subdomain enum, HTTP probing, crawling, nuclei, JS analysis, secret hunting and info disclosure, with results sent to Telegram. MIT licensed.</p>
+          <span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">Recon</span>
+          <a class="more" href="https://github.com/dipu-basak/sentinel" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>hoist — Host Header Injection detector</h3>
+          <p>A small Bash script that checks web applications for Host Header Injection (HHI) vulnerabilities — built to make a recurring bug bounty check a one-liner.</p>
+          <span class="tag">Bash</span><span class="tag">Web Security</span><span class="tag">HHI</span>
+          <a class="more" href="https://github.com/dipu-basak/hoist" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>DZonT — DNS Zone Transfer scanner</h3>
+          <p>A Shell-based scanner for DNS zone transfer (AXFR) misconfigurations. Quick way to check whether a nameserver hands out its full zone to anyone who asks.</p>
+          <span class="tag">Shell</span><span class="tag">DNS</span><span class="tag">Recon</span>
+          <a class="more" href="https://github.com/dipu-basak/DZonT" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>StudyBuddy — learn anything in 30 minutes</h3>
+          <p>An AI-powered study companion: give it a topic and it builds a focused 30-minute learning path. Python project and an ongoing experiment in practical AI tooling.</p>
+          <span class="tag">Python</span><span class="tag">AI</span><span class="tag">Study</span>
+          <a class="more" href="https://github.com/dipu-basak/StudyBuddy" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </article>
+        <article class="card reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <h3>Bug Bounty Diaries: a leaked appsettings.json</h3>
+          <p>How a misconfigured /appsettings.json turned a black-box test into a glass-box view of a company's infrastructure — Azure AD config, internal API URLs and debug logging.</p>
+          <span class="tag">Info disclosure</span><span class="tag">Bug bounty</span><span class="tag">Write-up</span>
+          <a class="more" href="https://0xbasak.medium.com/bug-bounty-diaries-how-a-leaked-appsettings-json-became-a-high-impact-find-57c3e19e0a36" target="_blank" rel="noreferrer">Read the write-up →</a>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="wrap">
+    <section id="contact">
+      <div class="sec-head reveal">
+        <p class="eyebrow">05 — contact</p>
+        <h2>Let's talk security</h2>
+        <svg class="art rule" data-art="rule" aria-hidden="true"></svg>
+      </div>
+
+      <div class="contact">
+        <div class="contact-box reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <p>
+            Bug bounty tips, CTF teams, security research, a role, or a
+            question about one of my write-ups — my inbox is always open.
+          </p>
+          <a class="mail" href="mailto:contact.dipubasak@gmail.com">contact.dipubasak@gmail.com</a>
+        </div>
+
+        <div class="contact-panel reveal" data-sketch>
+          <svg class="sketch" aria-hidden="true"></svg>
+          <ul class="contact-list">
+            <li><span>email</span><a href="mailto:contact.dipubasak@gmail.com">contact.dipubasak@gmail.com</a></li>
+            <li><span>github</span><a href="https://github.com/dipu-basak" target="_blank" rel="noreferrer">github.com/dipu-basak</a></li>
+            <li><span>linkedin</span><a href="https://www.linkedin.com/in/0xbasak" target="_blank" rel="noreferrer">in/0xbasak</a></li>
+            <li><span>medium</span><a href="https://0xbasak.medium.com/" target="_blank" rel="noreferrer">0xbasak.medium.com</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 Dipu Basak · 0xbasak</span>
+    </footer>
+  </div>
+</main>
+
+<!-- Rough.js: local copy first, CDN if the local file is missing -->
+<script src="../node_modules/roughjs/bundled/rough.js"></script>
+<script>
+  if (typeof rough === 'undefined') {
+    document.write('<script src="https://unpkg.com/roughjs@4.6.6/bundled/rough.js"><\/script>');
+  }
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var INK = '#101010';
+  var MUTED = '#55524a';
+  var SURFACE = '#ffffff';
+  var YELLOW = '#ffe14d';
+  var BLUE = '#8fd0ff';
+  var LIME = '#c9f56b';
+  var CORAL = '#ff9b85';
+  var PURPLE = '#cdb9ff';
+
+  // rough.js needs real colours, so read them from the theme variables before each draw
+  function palette() {
+    var s = getComputedStyle(document.documentElement);
+    function v(name, fallback) { return s.getPropertyValue(name).trim() || fallback; }
+    INK = v('--ink', INK);
+    MUTED = v('--muted', MUTED);
+    SURFACE = v('--surface', SURFACE);
+    YELLOW = v('--yellow', YELLOW);
+    BLUE = v('--blue', BLUE);
+    LIME = v('--lime', LIME);
+    CORAL = v('--coral', CORAL);
+    PURPLE = v('--purple', PURPLE);
+  }
+
+  function opts(extra) {
+    var base = { stroke: INK, strokeWidth: 2.4, roughness: 1.3, bowing: 1.2 };
+    return Object.assign(base, extra || {});
+  }
+
+  // Each drawing is made in a fixed coordinate box, then scaled by CSS.
+  var ARTS = {
+    /* ---------- terminal window ---------- */
+    hero: [400, 250, function (svg, rs) {
+      svg.appendChild(rs.rectangle(22, 26, 356, 200, opts({
+        fill: SURFACE, fillStyle: 'solid'
+      })));
+      svg.appendChild(rs.line(22, 60, 378, 60, opts({ strokeWidth: 2 })));
+
+      [CORAL, YELLOW, LIME].forEach(function (c, i) {
+        svg.appendChild(rs.circle(44 + i * 20, 43, 13, opts({
+          fill: c, fillStyle: 'solid', roughness: 0.5
+        })));
+      });
+      svg.appendChild(rs.line(150, 43, 240, 43, opts({ strokeWidth: 2 })));
+
+      var lines = [
+        [42, 82, 250, LIME, 3],
+        [42, 104, 190, MUTED, 3],
+        [42, 126, 320, MUTED, 3],
+        [42, 148, 220, INK, 3],
+        [42, 170, 290, MUTED, 3],
+        [42, 192, 150, CORAL, 3]
+      ];
+      lines.forEach(function (l) {
+        svg.appendChild(rs.line(l[0], l[1], l[0] + l[2], l[1], opts({
+          stroke: l[3], strokeWidth: l[4],
+          roughness: 0.9, bowing: 0.4
+        })));
+      });
+
+      // blinking cursor
+      var cursor = rs.rectangle(198, 186, 12, 16, opts({
+        fill: INK, fillStyle: 'solid', roughness: 0.3
+      }));
+      cursor.classList.add('cursor');
+      svg.appendChild(cursor);
+    }],
+
+    /* ---------- alert flow diagram ---------- */
+    flow: [400, 190, function (svg, rs) {
+      // alert box
+      svg.appendChild(rs.rectangle(8, 62, 112, 62, opts({ fill: CORAL, fillStyle: 'hachure', hachureGap: 7 })));
+      svg.appendChild(rs.linearPath([[34, 84], [48, 106], [62, 84]], opts({ strokeWidth: 2.2 })));
+      svg.appendChild(rs.line(48, 106, 48, 112, opts({ strokeWidth: 2.2 })));
+      svg.appendChild(rs.line(70, 96, 100, 96, opts({ strokeWidth: 2.2 })));
+
+      // arrow 1
+      svg.appendChild(rs.line(124, 93, 158, 93, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.linearPath([[152, 86], [161, 93], [152, 100]], opts({ strokeWidth: 2 })));
+
+      // triage box
+      svg.appendChild(rs.rectangle(164, 62, 112, 62, opts({ fill: YELLOW, fillStyle: 'hachure', hachureGap: 7 })));
+      svg.appendChild(rs.circle(212, 86, 26, opts({ strokeWidth: 2.2 })));
+      svg.appendChild(rs.line(224, 98, 240, 112, opts({ strokeWidth: 2.6 })));
+
+      // split arrows
+      svg.appendChild(rs.line(280, 93, 302, 93, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.line(302, 93, 302, 46, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.line(302, 46, 322, 46, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.linearPath([[316, 39], [324, 46], [316, 53]], opts({ strokeWidth: 2 })));
+
+      svg.appendChild(rs.line(302, 93, 302, 140, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.line(302, 140, 322, 140, opts({ strokeWidth: 2 })));
+      svg.appendChild(rs.linearPath([[316, 133], [324, 140], [316, 147]], opts({ strokeWidth: 2 })));
+
+      // escalate box
+      svg.appendChild(rs.rectangle(328, 26, 64, 40, opts({ fill: CORAL, fillStyle: 'solid' })));
+      svg.appendChild(rs.line(360, 34, 360, 46, opts({ strokeWidth: 3 })));
+      svg.appendChild(rs.circle(360, 56, 6, opts({ fill: INK, fillStyle: 'solid', roughness: 0.3 })));
+
+      // close box
+      svg.appendChild(rs.rectangle(328, 120, 64, 40, opts({ fill: LIME, fillStyle: 'solid' })));
+      svg.appendChild(rs.linearPath([[346, 140], [355, 149], [374, 131]], opts({ strokeWidth: 3 })));
+    }],
+
+    /* ---------- section underline ---------- */
+    rule: [260, 20, function (svg, rs) {
+      svg.appendChild(rs.line(4, 6, 256, 6, opts({ strokeWidth: 4, roughness: 1.6, bowing: 1.6 })));
+      svg.appendChild(rs.line(4, 16, 190, 16, opts({ stroke: YELLOW, strokeWidth: 6, roughness: 1.2 })));
+    }],
+
+    /* ---------- timeline marker ---------- */
+    spark: [40, 40, function (svg, rs) {
+      svg.appendChild(rs.circle(20, 20, 30, opts({ fill: YELLOW, fillStyle: 'hachure', hachureGap: 5 })));
+      svg.appendChild(rs.circle(20, 20, 9, opts({ fill: INK, fillStyle: 'solid', roughness: 0.4 })));
+    }],
+
+    /* ---------- skill bar ---------- */
+    bar: [320, 20, function (svg, rs, el) {
+      var p = Math.max(2, Math.min(100, Number(el.dataset.p) || 50));
+      var c = el.dataset.c || LIME;
+      svg.appendChild(rs.line(4, 10, 316, 10, opts({ strokeWidth: 4, roughness: 0.7 })));
+      var fill = rs.rectangle(4, 3, (p / 100) * 312, 15, opts({
+        strokeWidth: 2.4, fill: c, fillStyle: 'hachure',
+        hachureGap: 5, fillWeight: 1.4, roughness: 1.1
+      }));
+      fill.classList.add('bar-fill');
+      svg.appendChild(fill);
+    }],
+
+    /* ---------- icons ---------- */
+    'icon-shield': [56, 56, function (svg, rs) {
+      svg.appendChild(rs.path('M28 7 L47 15 L47 29 C47 40 38 48 28 51 C18 48 9 40 9 29 L9 15 Z', opts({
+        strokeWidth: 2.6, fill: SURFACE, fillStyle: 'hachure',
+        hachureGap: 6, fillWeight: 1.2
+      })));
+    }],
+
+    'icon-lens': [56, 56, function (svg, rs) {
+      svg.appendChild(rs.circle(24, 23, 30, opts({ strokeWidth: 2.6 })));
+      svg.appendChild(rs.line(36, 36, 49, 49, opts({ strokeWidth: 3.4 })));
+    }],
+
+    'icon-bug': [56, 56, function (svg, rs) {
+      svg.appendChild(rs.ellipse(28, 33, 22, 28, opts({
+        strokeWidth: 2.4, fill: SURFACE, fillStyle: 'hachure',
+        hachureGap: 6, fillWeight: 1.2
+      })));
+      svg.appendChild(rs.ellipse(28, 15, 14, 12, opts({ strokeWidth: 2.4 })));
+      var legs = [[10, 24, 2, 18], [10, 33, 1, 33], [10, 42, 2, 47],
+                  [46, 24, 54, 18], [46, 33, 55, 33], [46, 42, 54, 47]];
+      legs.forEach(function (l) {
+        svg.appendChild(rs.line(l[0], l[1], l[2], l[3], opts({ strokeWidth: 2.2 })));
+      });
+    }]
+  };
+
+  function draw() {
+    if (typeof rough === 'undefined') return;
+    palette();
+
+    document.querySelectorAll('svg[data-art]').forEach(function (el) {
+      var art = ARTS[el.dataset.art];
+      if (!art) return;
+
+      var w = art[0], h = art[1], fn = art[2];
+      el.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      el.setAttribute('width', w);
+      el.setAttribute('height', h);
+      el.innerHTML = '';
+
+      try {
+        fn(el, rough.svg(el), el);
+      } catch (err) {
+        console.warn('Drawing failed:', el.dataset.art, err);
+      }
+    });
+  }
+
+  // Hand-drawn border for each card, sized to the real box. New seed = wiggle on hover.
+  function sketch(box) {
+    var svg = box.querySelector('.sketch');
+    var w = Math.round(box.clientWidth), h = Math.round(box.clientHeight);
+    if (!svg || !w || !h) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.innerHTML = '';
+    svg.appendChild(rough.svg(svg).rectangle(2, 2, w - 4, h - 4, {
+      stroke: INK, strokeWidth: 3, roughness: 1.4, bowing: 1.3,
+      seed: Math.floor(Math.random() * 1e4)
+    }));
+  }
+
+  function sketches() {
+    document.querySelectorAll('[data-sketch]').forEach(sketch);
+  }
+
+  // reveal on scroll
+  function reveals() {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (i) { i.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (i) { io.observe(i); });
+  }
+
+  draw();
+  reveals();
+
+  // ---------- mobile nav ----------
+  var navToggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('nav');
+
+  function setNav(open) {
+    if (!navToggle || !nav) return;
+    nav.classList.toggle('open', open);
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', function () {
+      setNav(!nav.classList.contains('open'));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setNav(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setNav(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !e.target.closest('.topbar')) setNav(false);
+    });
+    addEventListener('resize', function () {
+      if (innerWidth > 900) setNav(false);
+    });
+  }
+
+  if (typeof rough !== 'undefined') {
+    sketches();
+    // the handwriting font arrives late and changes card heights
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sketches);
+    document.querySelectorAll('[data-sketch]').forEach(function (box) {
+      box.addEventListener('mouseenter', function () { sketch(box); });
+    });
+    var t;
+    addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(sketches, 150);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
